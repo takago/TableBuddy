@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "tablebuddy"
+version = "1.0.0"
+description = "ローカルLLMによるExcel・CSVの閲覧・検索・抽出ツール"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn", "python-multipart", "openpyxl", "httpx", "duckdb", "sqlglot"]
+[project.scripts]
+tablebuddy = "tablebuddy.app:main"
+[tool.setuptools.package-data]
+tablebuddy = ["static/*"]
+
+[tool.setuptools.packages.find]
+include = ["tablebuddy*"]
