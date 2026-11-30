@@ -31,15 +31,7 @@ def load_settings():
         with path.open(encoding='utf-8') as f:
             obj = json.load(f)
     except FileNotFoundError:
-        legacy = path.parent.parent / 'datachat' / 'config.json'
-        try:
-            with legacy.open(encoding='utf-8') as f:
-                obj = json.load(f)
-        except FileNotFoundError:
-            return dict(DEFAULTS)
-        if not isinstance(obj, dict):
-            raise ValueError('旧設定ファイルの形式が不正です')
-        return save_settings(obj)
+        return dict(DEFAULTS)
     if not isinstance(obj, dict):
         raise ValueError('設定ファイルの形式が不正です')
     return validate_settings(obj)

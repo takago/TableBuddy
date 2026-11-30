@@ -1,6 +1,6 @@
 # TableBuddy
 
-ローカルLLMを利用したExcel・CSVの閲覧・検索・抽出ツールです．自然言語の指示をSQLに変換し，DuckDBで実際のデータを処理します．グラフ生成機能は持たず，日常的な表データの閲覧と抽出に特化しています．
+ローカルLLMを利用したExcel・CSVの閲覧・検索・抽出ツールです．自然言語の指示をSQLに変換し，DuckDBで実際のデータを処理します．日常的な表データの閲覧と抽出に特化しています．
 
 ## 主な機能
 
@@ -22,10 +22,6 @@ tablebuddy
 
 ブラウザで http://127.0.0.1:8765 を開きます．ポート指定は `tablebuddy --port 8080`，ブラウザの自動起動を無効にするには `tablebuddy --no-browser` を使用します．初回の依存パッケージ取得にはネット接続が必要です．
 
-## 旧DataChatからの移行
-
-初回起動時，新しい設定ファイルが存在しなければ旧 `~/.config/datachat/config.json` を読み込み，新しい設定ファイルへ保存します．旧ファイルは削除しません．`XDG_CONFIG_HOME` にも対応します．既存のTableBuddy設定が優先されます．同じブラウザ・同じ接続先では旧表示設定も引き継ぎます．不要になった旧アプリは `pipx uninstall local-datachat` で削除できます．
-
 ## 使い方
 1. CSV/TSV/XLSXを複数投入．ヘッダー行は投入前に設定（全シート共通）．各シートは独立した t1, t2... になります．
 2. 投入後，最初のファイルの先頭の登録済みシートを自動表示します．ファイル一覧で他のシートに切り替えられます．
@@ -45,7 +41,7 @@ tablebuddy
 LLM設定の「設定を保存」でAPI URL・APIキー・モデル・Web UIポートを保存します．次回起動時に自動読み込みします．保存先は `~/.config/tablebuddy/config.json`（`XDG_CONFIG_HOME` 指定時はその配下）です．APIキーは平文で保存され，POSIXではファイル権限を600に設定します．ポート変更は次回起動時に反映し，`--port` はその起動だけ優先されます．分析データや履歴は保存しません．
 
 ## TLS証明書
-HTTPS接続はPython標準のSSLコンテキストでOS標準のCAを参照します．追加CA証明書欄にPEMファイルのパスを指定すると，標準CAに追加して信頼します．空欄なら標準CAのみです．設定は `ca_file` として保存されます．証明書とホスト名の検証は常に有効です．プロキシ環境変数は従来どおり使用しません．UbuntuでCAを登録する場合は `sudo update-ca-certificates` を実行してください．PythonのSSL既定パスは `python -c "import ssl; print(ssl.get_default_verify_paths())"` で確認できます．
+HTTPS接続はPython標準のSSLコンテキストでOS標準のCAを参照します．追加CA証明書欄にPEMファイルのパスを指定すると，標準CAに追加して信頼します．空欄なら標準CAのみです．設定は `ca_file` として保存されます．証明書とホスト名の検証は常に有効です．プロキシ環境変数は使用しません．UbuntuでCAを登録する場合は `sudo update-ca-certificates` を実行してください．PythonのSSL既定パスは `python -c "import ssl; print(ssl.get_default_verify_paths())"` で確認できます．
 
 ## 表の閲覧と分析
 
