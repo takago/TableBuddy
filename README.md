@@ -16,6 +16,8 @@
 Python 3.10以上とpipxが必要です．
 
 ```bash
+git clone git@github.com:takago/TableBuddy.git
+cd TableBuddy
 pipx install .
 tablebuddy
 ```
